@@ -1,0 +1,139 @@
+/* ─── App Shell ─────────────────────────────────────────────────────────── */
+.app-shell {
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.phase-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  padding-top: 64px; /* accounts for fixed header */
+  padding-bottom: 24px;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.phase-content.is-intro {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.phase-content::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* ─── Header & Navigation (Flexbox Layout: Zero Overlaps) ────────────────── */
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  background: rgba(10, 10, 46, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.home-btn {
+  background: rgba(255, 193, 7, 0.15);
+  border: 1px solid rgba(255, 193, 7, 0.4);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: var(--radius-full);
+  padding: 6px 12px;
+  transition: var(--transition);
+  min-height: 36px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.home-btn:hover {
+  background: rgba(255, 193, 7, 0.28);
+  transform: translateY(-1px);
+}
+
+.header-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  padding: 0 8px;
+}
+
+.audio-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  color: var(--text-primary);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.audio-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.08);
+}
+
+.audio-btn:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 4px 8px;
+    height: 54px;
+  }
+  .home-btn {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+  }
+  .home-btn .home-text {
+    display: none;
+  }
+  .audio-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+  .phase-content {
+    padding-top: 56px;
+  }
+}
+
+/* ─── Phase transitions ─────────────────────────────────────────────────── */
+.phase-enter {
+  animation: slideInUp 0.4s ease both;
+}

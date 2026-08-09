@@ -1,0 +1,102 @@
+.wonder-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 16px 36px 16px;
+  position: relative;
+  overflow-y: auto;
+  z-index: 1;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.wonder-wrap::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.wonder-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wonder-particle {
+  position: absolute;
+  animation: wonderFloat 5s ease-in-out infinite alternate;
+  opacity: 0.25;
+}
+
+.wonder-content {
+  max-width: 620px;
+  width: 100%;
+  z-index: 2;
+}
+
+.wonder-card {
+  padding: clamp(20px, 3.5vw, 36px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.wonder-stadium-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.wonder-title {
+  color: var(--gold);
+  margin: 0;
+}
+
+.wonder-number-display {
+  background: rgba(255, 193, 7, 0.12);
+  border: 2px solid rgba(255, 193, 7, 0.35);
+  border-radius: var(--radius-lg);
+  padding: 8px 24px;
+  margin: 4px 0;
+}
+
+.wonder-num {
+  color: var(--gold);
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+}
+
+.wonder-question-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.wonder-q {
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.wonder-em {
+  color: var(--text-primary);
+  font-weight: 800;
+}
+
+.wonder-highlight {
+  color: var(--gold-light);
+  font-weight: 800;
+}
+
+.wonder-mascot-row {
+  margin: 6px 0;
+}
+
+.wonder-cta {
+  font-size: 1.1rem;
+  padding: 14px 36px;
+  border-radius: var(--radius-full);
+  margin-top: 6px;
+}

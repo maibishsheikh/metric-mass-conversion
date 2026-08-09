@@ -1,0 +1,429 @@
+/* ─── New Innovative Simulation Stations Styles ──────────────────────────── */
+.new-station-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  width: 100%;
+}
+
+.station-hud-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-display);
+}
+
+.station-hud-tag {
+  background: rgba(255, 193, 7, 0.15);
+  border: 1px solid rgba(255, 193, 7, 0.35);
+  color: var(--gold);
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.station-hud-progress {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.mission-instruction-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+}
+
+.mission-instruction-text {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* ─── Station 1: Photon Beam ─────────────────────────────────────────────── */
+.photon-machine-stage {
+  background: radial-gradient(circle at 50% 30%, rgba(30, 40, 90, 0.8) 0%, rgba(10, 15, 45, 0.95) 100%);
+  border: 1.5px solid rgba(124, 92, 191, 0.4);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+
+.photon-machine-stage.beam-active {
+  border-color: #00e5ff;
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.4);
+}
+
+.photon-beam-ray {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #00e5ff, #fff, #ffd54f);
+  box-shadow: 0 0 16px #00e5ff, 0 0 30px #fff;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.photon-energy-pod {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+}
+
+.pod-item-icon { font-size: 2.4rem; line-height: 1; }
+.pod-item-title { font-family: var(--font-display); font-weight: 800; font-size: 0.95rem; color: #fff; }
+.pod-mass-badge { font-size: 0.82rem; color: var(--gold-light); font-weight: 700; }
+
+.photon-readout-screen {
+  background: #080816;
+  border: 2px solid #00e5ff;
+  border-radius: 12px;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: inset 0 0 14px rgba(0, 229, 255, 0.3);
+}
+
+.readout-label { font-size: 0.68rem; font-weight: 800; color: var(--text-muted); letter-spacing: 1px; }
+.readout-number-display { font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; color: #00e5ff; line-height: 1; }
+.readout-unit { font-size: 1.1rem; color: var(--gold); }
+.readout-step-hint { font-size: 0.75rem; font-weight: 700; color: var(--gold-light); }
+
+.decimal-controller-card {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.decimal-steps-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.decimal-step-node {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  padding: 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.decimal-step-node:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: rgba(255, 193, 7, 0.15);
+}
+
+.decimal-step-node.active {
+  border-color: #00e5ff;
+  background: rgba(0, 229, 255, 0.2);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+}
+
+.decimal-step-node.passed {
+  border-color: var(--green);
+}
+
+.step-num-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.step-num-val {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.formula-explanation-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ─── Station 2: Cargo Crane ─────────────────────────────────────────────── */
+.harbor-ship-stage {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 60%, #0284c7 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+
+.cargo-ship-hull {
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ship-deck-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ship-name-tag { font-family: var(--font-display); font-size: 0.92rem; font-weight: 800; color: #fff; }
+.ship-mass-counter { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--gold-light); }
+
+.ship-buoyancy-track {
+  width: 100%;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ship-buoyancy-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #ffc107, #38bdf8);
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+.ship-buoyancy-bar.balanced { background: var(--green); }
+.ship-buoyancy-bar.overloaded { background: var(--red); }
+
+.ship-crates-hold {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 42px;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.empty-hold-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.loaded-crate-chip {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 4px 8px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.dock-crates-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dock-crates-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.dock-crate-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  padding: 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.dock-crate-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.dock-crate-card.is-loaded {
+  background: rgba(76, 175, 80, 0.2);
+  border-color: var(--green);
+}
+
+.dock-crate-icon { font-size: 1.6rem; line-height: 1; }
+.dock-crate-label { font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); text-align: center; }
+.dock-crate-mass { font-family: var(--font-display); font-size: 0.85rem; font-weight: 900; color: var(--gold-light); }
+.dock-crate-status { font-size: 0.65rem; font-weight: 800; color: var(--gold); }
+
+/* ─── Station 3: Alchemist Cauldron ──────────────────────────────────────── */
+.cauldron-chamber-stage {
+  background: radial-gradient(circle at 50% 40%, rgba(45, 25, 85, 0.8) 0%, rgba(15, 10, 35, 0.95) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.cauldron-pot {
+  width: 90px;
+  height: 75px;
+  background: rgba(20, 20, 35, 0.9);
+  border: 3px solid rgba(255, 213, 79, 0.5);
+  border-radius: 0 0 45px 45px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+
+.cauldron-liquid {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transition: height 0.3s ease;
+}
+
+.cauldron-rim-icon { font-size: 2.2rem; position: relative; z-index: 5; }
+
+.cauldron-status-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cauldron-potion-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: #fff; }
+.cauldron-mass-display { font-family: var(--font-display); font-size: 2rem; font-weight: 900; color: #fff; line-height: 1; }
+.cauldron-mass-sub { font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); }
+
+.alchemy-ingredients-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alchemy-scoops-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.alchemy-scoop-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.alchemy-scoop-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: rgba(255, 193, 7, 0.2);
+  transform: translateY(-2px);
+}
+
+.scoop-icon { font-size: 1.4rem; }
+.scoop-label { font-family: var(--font-display); font-size: 0.88rem; font-weight: 800; color: var(--gold-light); }
+
+/* Common Callouts */
+.station-success-callout {
+  background: rgba(76, 175, 80, 0.25);
+  border: 1.5px solid rgba(76, 175, 80, 0.5);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.callout-title {
+  color: var(--green-light);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.callout-desc {
+  color: #fff;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .dock-crates-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .alchemy-scoops-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

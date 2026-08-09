@@ -1,0 +1,58 @@
+.mascot-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mascot-avatar {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.size-sm .mascot-avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 1.4rem;
+}
+
+.size-md .mascot-avatar {
+  width: 56px;
+  height: 56px;
+  font-size: 1.8rem;
+}
+
+.size-lg .mascot-avatar {
+  width: 72px;
+  height: 72px;
+  font-size: 2.3rem;
+}
+
+.mascot-bubble {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1e1e38;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 10px 16px;
+  border-radius: 16px;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  line-height: 1.4;
+  max-width: 400px;
+}
+
+.mascot-bubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 7px 8px 7px 0;
+  border-style: solid;
+  border-color: transparent rgba(255, 255, 255, 0.95) transparent transparent;
+}

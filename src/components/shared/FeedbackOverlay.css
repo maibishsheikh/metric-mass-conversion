@@ -1,0 +1,61 @@
+.feedback-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 35, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.feedback-popup {
+  max-width: 480px;
+  width: 100%;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  border-radius: var(--radius-xl);
+}
+
+.feedback-popup.is-correct {
+  border-color: rgba(76, 175, 80, 0.4);
+  background: rgba(20, 50, 40, 0.85);
+}
+
+.feedback-popup.is-wrong {
+  border-color: rgba(255, 193, 7, 0.4);
+  background: rgba(45, 30, 75, 0.85);
+}
+
+.feedback-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.feedback-title {
+  color: var(--gold);
+  margin: 0;
+}
+
+.feedback-popup.is-correct .feedback-title {
+  color: var(--green-light);
+}
+
+.feedback-explanation {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.feedback-cta {
+  margin-top: 8px;
+  width: 100%;
+  max-width: 220px;
+}
